@@ -132,7 +132,7 @@ An example would be a standard user discovering an administrative page and being
 
 https://insecure-website.com/admin
 
-When an URL like this is easily accessible, an attacker might attempt a brute-force attack to crack the administrator's password.
+When a URL like this is easily accessible, an attacker might attempt a brute-force attack to crack the administrator's password.
 
 https://insecure-website.com/robots.txt
 
@@ -166,9 +166,10 @@ Parameter-Based Access Control Methods
 
 The application makes access control decisions based on the value of a submitted parameter. For example:
 
+text
 https://insecure-website.com/login/home.jsp?admin=true
-
 https://insecure-website.com/login/home.jsp?role=1
+
 
 This approach is insecure because users can modify these values and gain access to functionality they are not authorized to use, such as administrative features.
 
@@ -230,9 +231,10 @@ In this second lab, we use the same application. However, 🟢our objective is n
 
 After logging in as wiener:peter and accessing the following URL, we can identify a potentially vulnerable parameter:
 
+text
 https://0a3000b70443425880df802b002500a5.web-security-academy.net/myaccount?id=wiener
+
 
 In the ?id parameter, I replaced wiener with the username 🔴administrator and gained access to the administrator's account page, thanks to the IDOR vulnerability in the ?id parameter.
 
 After obtaining the administrator's password, I logged in as the administrator and finally deleted Carlos's account, successfully completing the last Access Control lab in the PortSwigger training.
-
