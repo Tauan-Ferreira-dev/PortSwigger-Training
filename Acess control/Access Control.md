@@ -100,7 +100,18 @@ logando com as credencias dadas pelo lab (wiener:peter) podemos ver os posts den
 Neste outro lab, ainda usamos a mesma aplicação, porem ==🟢agora precisávamos obter a credencial do admin e deletar o user Carlos.== Logando como wiener:peter e acessando a seguinte URL podemos reparar em um parâmetro possivelmente vulnerável `https://0a3000b70443425880df802b002500a5.web-security-academy.net/myaccount?id=wiener`. No campo do ?id, troquei o wiener pelo nickname ==🔴administrator== e obtive acesso a pagina de gerenciamento de conta do admin gracas ao IDOR no atributo ?id. Agora que tinha obtido a senha do admin eu me autentiquei como tal e deletei finalmente a conta do usuário Carlos, concluindo o ultimo lab de Access Control do treinamento da Portswigger.
 
 
-ENGLISH VERSION 
+
+
+
+
+
+
+
+
+
+
+
+## ENGLISH VERSION
 
 
 Access Control
