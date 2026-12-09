@@ -47,4 +47,60 @@ Apos isso podemos manipular a requisição GET que solicita as imagens e acessar
 
 Podemos ver que na resposta conseguimos o usuário logado no momento `peter-0Bh3N`
 
+ENGLISH VERSION 
+
+This vulnerability exists when a user is able to execute arbitrary commands on the system through requests made by the server.
+
+If the function responsible for making the request does not filter inputs other than the expected default values, the user may submit a query similar to the following:
+
+stockreport.pl & echo aiwefwlguh & 29
+
+If the user receives a response such as:
+
+text
+Error - productID was not provided
+aiwefwlguh
+29: command not found
+
+
+==🔴 Notice that the echo command was executed alongside the stockreport.pl function==, and the same happened with 29, since the system returned an error indicating that it did not recognize this command. At this point, the vulnerability is confirmed.
+
+Proof of Concept – Lab 1:
+
+![[Screenshot_20261208_135111.png]]
+
+Within the request, by adding a pipe (|) after the storeId parameter value, we can inject a system command and retrieve the current working directory, consequently identifying the username as peter-icj2ch.
+
+Proof of Concept – Lab 2:
+Blind Command Injection – Time Delay
+
+There are situations where the HTTP response does not provide any output that allows us to confirm command injection. In these cases, we can use time-based techniques to test for the vulnerability.
+
+In the scenario below, the application had a feedback function where users could enter their name, email address, subject, and comment.
+
+By concatenating the command || ping -c 10 127.0.0.1 || with the email address submitted through the email parameter, we can identify the presence of command injection by observing the ten-second delay before the application returns a response.
+
+This happens because the ping -c 10 command sends one ICMP packet per second until it reaches a total of ten packets.
+
+![[Screenshot_20261208_143158.png]]
+
+Proof of Concept – Lab 3:
+Blind Command Injection by Redirecting Output
+
+Using the same injection point as in the time-based technique (the email parameter in the feedback function), we can use the following payload:
+
+||whoami>/var/www/images/output.txt||
+
+See the attached screenshot below:
+
+![[Screenshot_20261208_150653.png]]
+
+This technique consists of using a directory where the application user has write permissions to redirect the output of the whoami command, or any other command, into a text file.
+
+After that, we can manipulate the GET request responsible for retrieving images and access the file we created. See the example below:
+
+![[Screenshot_20261208_150718.png]]
+
+As we can see in the response, we successfully retrieved the username of the currently logged-in user: peter-0Bh3b.
+
 
